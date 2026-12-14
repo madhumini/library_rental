@@ -47,6 +47,8 @@ const Checkout = () => {
       }
 
       await clearCartState();
+      localStorage.removeItem("guestCart");
+
       await loadCart();
 
       navigate(`/orders/${response.data.order._id}`, {

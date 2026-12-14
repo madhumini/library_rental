@@ -38,9 +38,9 @@ export const CartProvider = ({ children }) => {
 
     try {
       const response = await api.get("/cart");
-      setCartItems([ ...(response.data?.cart?.items || []),
-  ...(getGuestCart() || [])])
-      // setCartItems(response.data.cart.items || []);
+  //     setCartItems([ ...(response.data?.cart?.items || []),
+  // ...(getGuestCart() || [])])
+       setCartItems(response.data.cart.items || []);
     } catch (error) {
       console.error("Unable to load cart:", error);
     } finally {
@@ -123,7 +123,7 @@ export const CartProvider = ({ children }) => {
       return;
     }
 
-    await api.delete(`/cart/${item._id}`, {
+  await api.delete(`/cart/${item._id}`, {
   params: { format: item.format }
 });
     await loadCart();
