@@ -48,9 +48,16 @@ export const CartProvider = ({ children }) => {
     }
   };
 
-  useEffect(() => {
+useEffect(() => {
+  if (isAuthenticated) {
     loadCart();
-  }, [isAuthenticated]);
+  } else {
+    const guestCart =
+      JSON.parse(localStorage.getItem("guestCart")) || [];
+
+    setCartItems(guestCart);
+  }
+}, [isAuthenticated]);
 
  const addToCart = async (book, format, quantity) => {
   if (isAuthenticated) {
