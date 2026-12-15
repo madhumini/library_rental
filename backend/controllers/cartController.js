@@ -154,6 +154,7 @@ export const addToCart = async (req, res) => {
 export const updateCartItem = async (req, res) => {
   try {
     const { bookId, format } = req.params;
+    console.log("Params:", req.params);
     const { quantity } = req.body;
 
     if (!Number.isInteger(quantity) || quantity < 1) {

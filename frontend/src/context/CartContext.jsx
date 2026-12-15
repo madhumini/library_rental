@@ -29,25 +29,25 @@ export const CartProvider = ({ children }) => {
   };
 
   const loadCart = async (forceAuthenticated = false) => {
-  if (!isAuthenticated && !forceAuthenticated) {
-    setCartItems(getGuestCart());
-    return;
-  }
+    if (!isAuthenticated && !forceAuthenticated) {
+      setCartItems(getGuestCart());
+      return;
+    }
 
-  setLoadingCart(true);
+    setLoadingCart(true);
 
-  try {
-    const response = await api.get("/cart");
+    try {
+      const response = await api.get("/cart");
 
-    setCartItems(response.data.cart.items || []);
+      setCartItems(response.data.cart.items || []);
 
-    console.log("Cart loaded:", response.data.cart.items);
-  } catch (error) {
-    console.error("Unable to load cart:", error);
-  } finally {
-    setLoadingCart(false);
-  }
-};
+      console.log("Cart loaded:", response.data.cart.items);
+    } catch (error) {
+      console.error("Unable to load cart:", error);
+    } finally {
+      setLoadingCart(false);
+    }
+  };
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -113,7 +113,9 @@ export const CartProvider = ({ children }) => {
       return;
     }
 
-    await api.put(`/cart/${item._id}`, { quantity });
+    await api.put(`/cart/${item.book._id}/${item.format}`, {
+      quantity,
+    });
     await loadCart();
   };
 

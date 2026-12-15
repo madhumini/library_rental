@@ -38,47 +38,47 @@ export const AuthProvider = ({ children }) => {
     return response.data;
   };
 
-const login = async (email, password) => {
-  const response = await api.post("/auth/login", {
-    email,
-    password,
-  });
+  const login = async (email, password) => {
+    const response = await api.post("/auth/login", {
+      email,
+      password,
+    });
 
-  const token = response.data.token;
+    const token = response.data.token;
 
-  if (!token) {
-    throw new Error("Login response did not contain a token.");
-  }
-
-  localStorage.setItem("token", token);
-  setUser(response.data.user);
-
-  const guestCart =
-    JSON.parse(localStorage.getItem("guestCart")) || [];
-
-  try {
-    for (const item of guestCart) {
-      await api.post("/cart", {
-        bookId: item.book._id,
-        format: item.format,
-        quantity: item.quantity,
-      });
+    if (!token) {
+      throw new Error("Login response did not contain a token.");
     }
 
-    localStorage.removeItem("guestCart");
+    localStorage.setItem("token", token);
+    setUser(response.data.user);
 
-   
+    const guestCart =
+      JSON.parse(localStorage.getItem("guestCart")) || [];
 
-  } catch (error) {
-    console.error("Cart merge error:", error.response?.data || error);
+    try {
+      for (const item of guestCart) {
+        await api.post("/cart", {
+          bookId: item.book._id,
+          format: item.format,
+          quantity: item.quantity,
+        });
+      }
 
-    throw new Error(
-      "Login successful, but cart synchronization failed. Your guest cart has been retained."
-    );
-  }
+      localStorage.removeItem("guestCart");
 
-  return response.data;
-};
+
+
+    } catch (error) {
+      console.error("Cart merge error:", error.response?.data || error);
+
+      throw new Error(
+        "Login successful, but cart synchronization failed. Your guest cart has been retained."
+      );
+    }
+
+    return response.data;
+  };
 
   const logout = () => {
     localStorage.removeItem("token");

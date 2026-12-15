@@ -18,7 +18,7 @@ const BookCard = ({ book }) => {
                         e.currentTarget.src = "/placeholder-book.png";
                     }}
                 />
-                : <img src="/placeholder-book.png" className="book-cover"/>}
+                : <img src="/placeholder-book.png" className="book-cover" />}
 
             <div className="book-card-content">
                 <span className="category">{book.category}</span>

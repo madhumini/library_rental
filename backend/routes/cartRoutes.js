@@ -15,7 +15,7 @@ const router = express.Router();
 
 router.post("/", protect, addToCart);
 router.get("/", protect, getCart);
-router.put("/:itemId", protect, updateCartItem);
+router.put("/:bookId/:format", protect, updateCartItem);
 router.delete("/:itemId", protect, removeCartItem);
 
 router.post("/merge", protect, mergeCart);

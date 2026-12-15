@@ -8,7 +8,7 @@ const Navbar = () => {
   // useEffect(() => {
   //   loadCart();
   // }, []);
-  const { cartCount} = useCart();
+  const { cartCount } = useCart();
   const navigate = useNavigate();
 
   const handleLogout = () => {
