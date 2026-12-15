@@ -7,10 +7,10 @@ import Order from "../models/Order.js";
 import User from "../models/User.js";
 import { sendRentalConfirmationEmail } from "../services/emailService.js";
 const RENTAL_FEE_PER_BOOK = Number(
-  process.env.RENTAL_FEE_PER_BOOK || 100
+  process.env.RENTAL_FEE || 100
 );
 
-const RENTAL_DURATION_DAYS = 14;
+const RENTAL_DURATION_DAYS = Number(process.env.RENTAL_DAYS || 14);
 
 
 export const checkout = async (req, res) => {
