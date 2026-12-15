@@ -1,11 +1,9 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import api from "../services/api";
-
-const RENTAL_FEE_PER_BOOK = 100;
 
 const Checkout = () => {
   const { cartItems, clearCartState, loadCart } = useCart();
@@ -13,6 +11,9 @@ const Checkout = () => {
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
+  const [fee, setFee] = useState(null);
+  const [days, setDays] = useState(null);
+  const [feeLoading, setFeeLoading] = useState(true);
   const [error, setError] = useState("");
 
   const totalQuantity = cartItems.reduce(
@@ -20,7 +21,28 @@ const Checkout = () => {
     0
   );
 
-  const totalFee = totalQuantity * RENTAL_FEE_PER_BOOK;
+  useEffect(() => {
+    const fetchRentalFee = async () => {
+      try {
+        const response = await api.get("/books/rental-fee");
+        const daysResponse = await api.get("/books/rental-days");
+
+        setFee(Number(response.data.rentalFee));
+        setDays(Number(daysResponse.data.rentalDays));
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+          "Unable to fetch rental data."
+        );
+      } finally {
+        setFeeLoading(false);
+      }
+    };
+
+    fetchRentalFee();
+  }, []);
+
+  const totalFee = totalQuantity * (fee ?? 0);
 
   const handleCheckout = async () => {
     setError("");
@@ -47,7 +69,6 @@ const Checkout = () => {
       }
 
       await clearCartState();
-
       await loadCart();
 
       navigate(`/orders/${response.data.order._id}`, {
@@ -112,8 +133,11 @@ const Checkout = () => {
               <span>{item.book.title}</span>
               <span>{item.format}</span>
               <span>Quantity: {item.quantity}</span>
+
               <span>
-                Rs. {(item.quantity * RENTAL_FEE_PER_BOOK).toFixed(2)}
+                Rs. {feeLoading
+                  ? "Loading..."
+                  : (item.quantity * (fee ?? 0)).toFixed(2)}
               </span>
             </div>
           ))}
@@ -121,11 +145,14 @@ const Checkout = () => {
           <hr />
 
           <p>Total books: {totalQuantity}</p>
-          <p>Rental period: 14 days</p>
-          <h2>Total: Rs. {totalFee.toFixed(2)}</h2>
+          <p>Rental period: {days} days</p>
+
+          <h2>
+            Total: Rs. {feeLoading ? "Loading..." : totalFee.toFixed(2)}
+          </h2>
 
           <p className="info-message">
-            This assignment uses mock payment. No real payment will be
+            This app uses mock payment. No real payment will be
             processed. A rental confirmation email will be sent after
             successful checkout.
           </p>
@@ -133,7 +160,7 @@ const Checkout = () => {
           <button
             className="btn btn-primary"
             onClick={handleCheckout}
-            disabled={loading}
+            disabled={loading || feeLoading || fee === null}
           >
             {loading ? "Processing..." : "Confirm Rental"}
           </button>

@@ -8,7 +8,9 @@ import {
     uploadBookCover,
     getBookCover,
     updateBook,
-    deleteBook
+    deleteBook,
+    getBookRentalFee,
+    getBookRentalDays
 } from "../controllers/bookController.js";
 
 import { protect } from "../middleware/authMiddleware.js";
@@ -17,6 +19,8 @@ import upload from "../middleware/uploadMiddleware.js";
 const router = express.Router();
 
 router.get("/", getAllBooks);
+router.get("/rental-fee", getBookRentalFee);
+router.get("/rental-days", getBookRentalDays);
 router.get("/:id/cover", getBookCover);
 router.get("/:id", getBookById);
 

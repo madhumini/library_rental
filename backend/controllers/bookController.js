@@ -522,4 +522,17 @@ export const deleteBook = async (req, res) => {
         });
 
     }
+
+    
+};
+
+export const getBookRentalFee = (req, res) => {
+  res.json({
+    rentalFee: Number(process.env.RENTAL_FEE) || 100
+  });
+};
+export const getBookRentalDays = (req, res) => {
+  res.json({
+    rentalDays: Number(process.env.RENTAL_DAYS) || 14
+  });
 };
