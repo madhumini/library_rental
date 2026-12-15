@@ -10,7 +10,6 @@ import {
 } from "../controllers/cartController.js";
 
 import { protect } from "../middleware/authMiddleware.js";
-import { optionalAuth } from "../middleware/optionalAuth.js";
 
 const router = express.Router();
 
