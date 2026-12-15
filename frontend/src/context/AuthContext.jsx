@@ -39,7 +39,6 @@ export const AuthProvider = ({ children }) => {
   };
 
 const login = async (email, password) => {
-  // Step 1: Authenticate user
   const response = await api.post("/auth/login", {
     email,
     password,
@@ -51,11 +50,9 @@ const login = async (email, password) => {
     throw new Error("Login response did not contain a token.");
   }
 
-  // Step 2: Save authentication details
   localStorage.setItem("token", token);
   setUser(response.data.user);
 
-  // Step 3: Merge guest cart
   const guestCart =
     JSON.parse(localStorage.getItem("guestCart")) || [];
 

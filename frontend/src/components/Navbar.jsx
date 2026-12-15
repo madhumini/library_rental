@@ -2,10 +2,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
-
+import { useEffect } from "react";
 const Navbar = () => {
   const { user, isAuthenticated, logout } = useAuth();
-  const { cartCount } = useCart();
+  // useEffect(() => {
+  //   loadCart();
+  // }, []);
+  const { cartCount} = useCart();
   const navigate = useNavigate();
 
   const handleLogout = () => {
